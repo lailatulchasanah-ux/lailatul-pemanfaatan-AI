@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah Peradaban & Perkembangan Islam — Kelas X | Lailatul Chasanah</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f7f3ea',
+                            200: '#ede4d3',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#b8941f',
+                            600: '#9a7a16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #1f2937;
+            scroll-behavior: smooth;
+        }
+        /* Pola geometris Islami halus untuk header */
+        .islamic-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.18) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 175, 55, 0.12) 1px, #064e3b 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        /* Animasi transisi halus */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Pengaturan khusus saat Cetak / Print LKPD */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-card {
+                border: 1px solid #d1d5db !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+        }
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+        <div class="bg-emerald-900 text-white px-5 py-3 rounded-xl shadow-xl border border-gold-400/50 flex items-center gap-3 text-sm font-medium">
+            <span id="toast-icon">✅</span>
+            <span id="toast-message">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- Header Utama -->
+    <header class="islamic-pattern text-white shadow-lg border-b-4 border-gold-400 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-950/60 border border-gold-400/40 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full">
+                            ✨ PAI & Budi Pekerti • Kelas X (Fase E)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-gold-500/20 border border-gold-400/50 text-cream-100 text-xs font-medium px-3 py-1 rounded-full">
+                            ❤️ Kurikulum Berbasis Cinta (KBC)
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-cream-50">
+                        Sejarah Peradaban & Perkembangan Islam — Kelas X
+                    </h1>
+                    <p class="text-emerald-100 text-sm sm:text-base mt-1">
+                        Pembelajaran Berdiferensiasi Kurikulum Merdeka (1 Tahun Ajaran)
+                    </p>
+                </div>
+
+                <!-- Badge Pembuat di Header -->
+                <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-2">
+                    <div class="bg-white/10 backdrop-blur-sm border border-gold-400/40 rounded-xl px-4 py-2 text-left md:text-right">
+                        <p class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Pembuat Media</p>
+                        <p class="text-sm sm:text-base font-bold text-white tracking-wide">Oleh: LAILATUL CHASANAH</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="header-student-name" class="text-xs text-emerald-100 bg-emerald-950/50 px-3 py-1 rounded-lg border border-emerald-700/60">
+                            Siswa: Belum diisi
+                        </span>
+                        <button onclick="openNameModal()" class="text-xs bg-gold-400 hover:bg-gold-500 text-emerald-950 font-bold px-3 py-1 rounded-lg transition shadow-sm">
+                            Ubah Nama
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Panel Pemilih Semester & Tingkat Belajar -->
+        <section class="bg-white rounded-2xl shadow-sm border border-cream-200 p-4 sm:p-6 mb-6 no-print">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Pilihan Semester -->
+                <div class="lg:col-span-6">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-3">
+                        1. Pilih Semester / Topik (1 Tahun Ajaran)
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="selectSemester('s1')" id="btn-s1" class="semester-btn text-left p-4 rounded-xl border-2 transition-all duration-200">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Semester 1</span>
+                                <span id="badge-s1" class="text-xs font-semibold text-gold-600"></span>
+                            </div>
+                            <h3 class="font-bold text-gray-900 text-sm sm:text-base">Islam di Nusantara & Wali Songo</h3>
+                            <p class="text-xs text-gray-500 mt-1">Teori masuk, jalur dakwah, dan akulturasi budaya.</p>
+                        </button>
+
+                        <button onclick="selectSemester('s2')" id="btn-s2" class="semester-btn text-left p-4 rounded-xl border-2 transition-all duration-200">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Semester 2</span>
+                                <span id="badge-s2" class="text-xs font-semibold text-gold-600"></span>
+                            </div>
+                            <h3 class="font-bold text-gray-900 text-sm sm:text-base">Dakwah Nabi & Khulafaur Rasyidin</h3>
+                            <p class="text-xs text-gray-500 mt-1">Periode Makkah, Madinah, dan estafet kepemimpinan.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Tingkat Kesiapan Belajar -->
+                <div class="lg:col-span-6">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-3">
+                        2. Pilih Tingkat Kesiapan Belajar (Berdiferensiasi)
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="selectLevel('pemula')" id="btn-lvl-pemula" class="level-btn text-left p-3.5 rounded-xl border-2 transition-all duration-200">
+                            <div class="text-xl mb-1">🌱</div>
+                            <div class="font-bold text-sm text-gray-900">Pemula</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5 leading-snug">Fakta, tokoh & urutan waktu dasar</div>
+                            <div id="score-pemula" class="text-[11px] font-bold text-emerald-700 mt-2">Skor: -</div>
+                        </button>
+
+                        <button onclick="selectLevel('berkembang')" id="btn-lvl-berkembang" class="level-btn text-left p-3.5 rounded-xl border-2 transition-all duration-200">
+                            <div class="text-xl mb-1">🌿</div>
+                            <div class="font-bold text-sm text-gray-900">Berkembang</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5 leading-snug">Konsep, sebab-akibat & keteladanan</div>
+                            <div id="score-berkembang" class="text-[11px] font-bold text-emerald-700 mt-2">Skor: -</div>
+                        </button>
+
+                        <button onclick="selectLevel('mahir')" id="btn-lvl-mahir" class="level-btn text-left p-3.5 rounded-xl border-2 transition-all duration-200">
+                            <div class="text-xl mb-1">🌳</div>
+                            <div class="font-bold text-sm text-gray-900">Mahir</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5 leading-snug">Analisis kritis, nilai KBC & modernitas</div>
+                            <div id="score-mahir" class="text-[11px] font-bold text-emerald-700 mt-2">Skor: -</div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Banner Konteks Aktif -->
+        <div id="active-context-banner" class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md border-l-8 border-gold-400 fade-in no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p id="banner-meta" class="text-xs font-semibold text-gold-400 uppercase tracking-wider mb-1">Semester 1 • Tingkat Pemula</p>
+                    <h2 id="banner-title" class="text-xl sm:text-2xl font-bold">Sejarah Masuknya Islam di Nusantara & Peran Wali Songo</h2>
+                </div>
+                <div class="bg-white/10 rounded-xl px-4 py-2.5 text-center border border-white/15 shrink-0">
+                    <div class="text-[11px] text-emerald-100">Skor Tertinggi Level Ini</div>
+                    <div id="banner-best-score" class="text-2xl font-extrabold text-gold-400">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Tab -->
+        <div class="flex overflow-x-auto gap-2 pb-2 mb-6 no-print">
+            <button onclick="selectTab('tp')" id="tab-tp" class="tab-btn whitespace-nowrap px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 border">
+                🎯 Tujuan & Petunjuk
+            </button>
+            <button onclick="selectTab('materi')" id="tab-materi" class="tab-btn whitespace-nowrap px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 border">
+                📚 Materi Ringkas
+            </button>
+            <button onclick="selectTab('lkpd')" id="tab-lkpd" class="tab-btn whitespace-nowrap px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 border">
+                📝 LKPD Berdiferensiasi
+            </button>
+            <button onclick="selectTab('kuis')" id="tab-kuis" class="tab-btn whitespace-nowrap px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 border">
+                ✍️ Kuis Interaktif (5 Soal)
+            </button>
+        </div>
+
+        <!-- Area Konten Tab -->
+        <div id="tab-content" class="fade-in">
+            <!-- Diisi secara dinamis oleh JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Footer Elegan -->
+    <footer class="bg-emerald-950 text-emerald-100 border-t-4 border-gold-400 mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center">
+            <p class="font-arabic text-2xl text-gold-400 mb-2">وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ</p>
+            <p class="text-xs italic text-emerald-200 mb-4">"Dan tidaklah Kami mengutus engkau (Muhammad) melainkan sebagai rahmat bagi seluruh alam." (QS. Al-Anbiya: 107)</p>
+            <div class="h-px bg-emerald-800 max-w-md mx-auto mb-4"></div>
+            <p class="text-sm font-semibold text-white">
+                Media Pembelajaran PAI Kelas X (Fase E) • Kurikulum Merdeka & KBC
+            </p>
+            <p class="text-sm text-gold-400 font-bold mt-1">
+                Oleh: LAILATUL CHASANAH
+            </p>
+            <p class="text-xs text-emerald-400 mt-2">
+                &copy; 2026 • Dapat diakses dengan nyaman melalui Ponsel, Tablet, maupun Laptop.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal Input Nama Siswa -->
+    <div id="name-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-cream-200">
+            <h3 class="text-lg font-bold text-emerald-900 mb-1">Selamat Datang di Kelas PAI! 👋</h3>
+            <p class="text-sm text-gray-600 mb-4">Masukkan nama lengkapmu agar hasil LKPD dan skor kuismu tersimpan dengan rapi di perangkat ini.</p>
+            <input type="text" id="student-name-input" placeholder="Contoh: Ahmad Fauzan (X-1)" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none text-sm mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeNameModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 transition">Batal</button>
+                <button onclick="saveStudentName()" class="px-5 py-2 rounded-xl text-sm font-bold bg-emerald-800 hover:bg-emerald-900 text-white transition">Simpan Nama</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // BASIS DATA MATERI, TP, LKPD, DAN 30 SOAL KUIS BERDIFERENSIASI
+        // ============================================================
+        const DATA = {
+            s1: {
+                title: "Sejarah Masuknya Islam di Nusantara & Peran Wali Songo",
+                shortTitle: "Semester 1",
+                levels: {
+                    pemula: {
+                        name: "Pemula",
+                        icon: "🌱",
+                        tp: [
+                            "Menyebutkan 4 teori utama masuknya Islam ke Nusantara (Gujarat, Makkah/Arab, Persia, dan Cina).",
+                            "Mengidentifikasi jalur penyebaran Islam secara damai (perdagangan, pernikahan, pendidikan, dan seni budaya).",
+                            "Mengenal nama-nama Wali Songo beserta daerah dakwah utamanya di Pulau Jawa."
+                        ],
+                        petunjuk: [
+                            "Bacalah kartu materi ringkas secara berurutan agar mudah mengingat fakta dan tokoh.",
+                            "Kerjakan LKPD Pemula dengan melengkapi isian singkat langsung pada kotak yang tersedia.",
+                            "Setelah merasa siap, kerjakan Kuis Interaktif (5 soal) untuk melihat skormu!"
+                        ],
+                        materi: [
+                            {
+                                title: "1. Empat Teori Masuknya Islam",
+                                icon: "🗺️",
+                                body: "Para sejarawan memiliki 4 teori utama tentang asal Islam di Nusantara: <strong>Teori Gujarat</strong> (India, abad ke-13), <strong>Teori Makkah/Arab</strong> (abad ke-7 langsung dari Jazirah Arab), <strong>Teori Persia</strong> (Iran, bukti budaya seperti tradisi Tabot), dan <strong>Teori Cina</strong> (melalui pedagang dan imigran Muslim Cina)."
+                            },
+                            {
+                                title: "2. Cara Penyebaran yang Damai",
+                                icon: "🤝",
+                                body: "Islam masuk ke Nusantara tanpa peperangan, melainkan melalui jalur penuh kasih sayang: <strong>Perdagangan</strong> (pedagang Muslim menikah dengan penduduk lokal), <strong>Pendidikan</strong> (berdirinya pesantren), serta <strong>Seni Budaya</strong> (wayang, tembang, dan arsitektur masjid)."
+                            },
+                            {
+                                title: "3. Mengenal Wali Songo",
+                                icon: "🕌",
+                                body: "Wali Songo adalah sembilan ulama penyebar Islam di Pulau Jawa: Sunan Gresik (Maulana Malik Ibrahim), Sunan Ampel, Sunan Bonang, Sunan Drajat, Sunan Kudus, Sunan Giri, Sunan Kalijaga, Sunan Muria, dan Sunan Gunung Jati."
+                            }
+                        ],
+                        lkpd: {
+                            title: "LKPD Pemula: Fakta & Tokoh Islam Nusantara",
+                            instruction: "Lengkapi isian singkat berikut berdasarkan materi yang sudah kamu baca!",
+                            prompts: [
+                                { id: "s1_p_1", label: "1. Sebutkan 2 dari 4 teori masuknya Islam ke Nusantara!", placeholder: "Contoh: Teori Makkah dan..." },
+                                { id: "s1_p_2", label: "2. Mengapa Islam dapat diterima dengan mudah oleh masyarakat Nusantara?", placeholder: "Tuliskan alasan singkatnya..." },
+                                { id: "s1_p_3", label: "3. Sebutkan 3 nama Wali Songo yang kamu ketahui beserta salah satu media dakwahnya!", placeholder: "Contoh: Sunan Kalijaga (wayang)..." }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                q: "Teori yang menyatakan bahwa Islam masuk ke Nusantara pada abad ke-7 langsung dari Jazirah Arab adalah...",
+                                options: ["Teori Gujarat", "Teori Makkah", "Teori Persia", "Teori Cina"],
+                                answer: 1,
+                                explanation: "Teori Makkah (didukung Buya Hamka) menyatakan Islam masuk langsung dari Arab sejak abad ke-7 M melalui jalur perdagangan."
+                            },
+                            {
+                                q: "Berikut ini yang merupakan jalur penyebaran Islam secara damai di Nusantara adalah...",
+                                options: ["Penaklukan militer", "Perdagangan dan pernikahan", "Pemaksaan pajak", "Peperangan antar kerajaan"],
+                                answer: 1,
+                                explanation: "Islam di Nusantara berkembang pesat secara damai melalui perdagangan, pernikahan, pendidikan (pesantren), dan seni budaya."
+                            },
+                            {
+                                q: "Wali Songo yang sangat terkenal menggunakan media wayang kulit dan tembang Jawa dalam berdakwah adalah...",
+                                options: ["Sunan Kalijaga", "Sunan Gresik", "Sunan Kudus", "Sunan Gunung Jati"],
+                                answer: 0,
+                                explanation: "Sunan Kalijaga berdakwah dengan pendekatan budaya, menyisipkan nilai-nilai Islam ke dalam pertunjukan wayang dan tembang."
+                            },
+                            {
+                                q: "Salah satu bukti adanya pengaruh Teori Persia dalam tradisi Islam di Indonesia adalah...",
+                                options: ["Bentuk atap masjid tumpang", "Tradisi Tabot/Tabuik di Sumatra Barat & Bengkulu", "Nisan Sultan Malik Al-Saleh", "Keramik dari Dinasti Tang"],
+                                answer: 1,
+                                explanation: "Tradisi Tabot (memperingati 10 Muharram) di Sumatra Barat dan Bengkulu memiliki kesamaan dengan tradisi di Persia (Iran)."
+                            },
+                            {
+                                q: "Nama asli dari Sunan Gresik yang dianggap sebagai wali tertua dalam Wali Songo adalah...",
+                                options: ["Raden Rahmat", "Maulana Malik Ibrahim", "Raden Paku", "Syarif Hidayatullah"],
+                                answer: 1,
+                                explanation: "Sunan Gresik bernama asli Maulana Malik Ibrahim, pelopor dakwah Islam di Tanah Jawa bagian timur."
+                            }
+                        ]
+                    },
+                    berkembang: {
+                        name: "Berkembang",
+                        icon: "🌿",
+                        tp: [
+                            "Membandingkan bukti-bukti pendukung dari berbagai teori masuknya Islam ke Nusantara.",
+                            "Menganalisis hubungan sebab-akibat antara akulturasi budaya dengan keberhasilan dakwah Wali Songo.",
+                            "Mengambil keteladanan sikap toleransi dan kelembutan Wali Songo dalam kehidupan sehari-hari."
+                        ],
+                        petunjuk: [
+                            "Pahami keterkaitan antara strategi dakwah Wali Songo dengan budaya masyarakat saat itu.",
+                            "Pada LKPD, jawablah studi kasus sederhana mengenai toleransi dan akulturasi.",
+                            "Uji pemahamanmu melalui 5 soal kuis analisis tingkat menengah."
+                        ],
+                        materi: [
+                            {
+                                title: "1. Perbandingan Bukti Teori Masuknya Islam",
+                                icon: "🔍",
+                                body: "<strong>Teori Gujarat</strong> didukung bukti batu nisan Sultan Malik Al-Saleh (1297 M) yang bergaya Gujarat. <strong>Teori Makkah</strong> didukung catatan Dinasti Tang tentang perkampungan Arab-Muslim di Barus (Sriwijaya) abad ke-7. Ini membuktikan interaksi Nusantara dengan dunia Islam terjadi berabad-abad secara bertahap."
+                            },
+                            {
+                                title: "2. Akulturasi: Menghargai Tanpa Menghilangkan",
+                                icon: "🏛️",
+                                body: "Salah satu contoh nyata akulturasi adalah <strong>Menara Masjid Kudus</strong> yang berbentuk seperti candi Hindu-Buddha. Sunan Kudus juga melarang penyembelihan sapi saat Idul Adha untuk menghormati masyarakat Hindu setempat. Inilah wujud nyata dakwah penuh cinta dan toleransi."
+                            },
+                            {
+                                title: "3. Pesantren sebagai Pusat Peradaban",
+                                icon: "📖",
+                                body: "Sunan Ampel mendirikan Pesantren Ampel Denta yang melahirkan banyak ulama besar. Melalui pesantren, Islam tidak hanya menjadi agama ritual, tetapi membentuk akhlak mulia, keilmuan, dan kepedulian sosial."
+                            }
+                        ],
+                        lkpd: {
+                            title: "LKPD Berkembang: Analisis Akulturasi & Keteladanan",
+                            instruction: "Baca dan analisis pertanyaan sebab-akibat berikut dengan bahasamu sendiri!",
+                            prompts: [
+                                { id: "s1_b_1", label: "1. Mengapa Sunan Kudus membangun menara masjid berbentuk candi dan melarang menyembelih sapi saat itu?", placeholder: "Jelaskan hubungan sebab-akibatnya..." },
+                                { id: "s1_b_2", label: "2. Bandingkan secara singkat perbedaan waktu dan bukti utama antara Teori Gujarat dan Teori Makkah!", placeholder: "Tuliskan perbandingannya..." },
+                                { id: "s1_b_3", label: "3. Sebutkan satu contoh sikap toleransi yang bisa kamu terapkan di sekolah sebagai wujud meneladani Wali Songo!", placeholder: "Tuliskan contoh konkret..." }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                q: "Ditemukannya batu nisan Sultan Malik Al-Saleh di Kerajaan Samudra Pasai yang bercorak sama dengan nisan di Cambay menjadi bukti kuat dari...",
+                                options: ["Teori Makkah", "Teori Gujarat", "Teori Cina", "Teori Nusantara"],
+                                answer: 1,
+                                explanation: "Corak nisan Sultan Malik Al-Saleh (1297 M) sangat mirip dengan nisan yang ditemukan di Gujarat (Cambay), India."
+                            },
+                            {
+                                q: "Keputusan Sunan Kudus untuk tidak menyembelih sapi dan menggantinya dengan kerbau saat Idul Adha menunjukkan prinsip dakwah...",
+                                options: ["Pemaksaan budaya baru", "Toleransi dan penghormatan terhadap keyakinan lain", "Penolakan terhadap syariat Islam", "Mengutamakan kekuasaan politik"],
+                                answer: 1,
+                                explanation: "Sunan Kudus menghormati masyarakat Hindu yang menganggap sapi suci, sehingga menciptakan harmoni sosial."
+                            },
+                            {
+                                q: "Apa dampak utama dari berdirinya lembaga pendidikan pesantren oleh Wali Songo pada masa lalu?",
+                                options: ["Menghapuskan bahasa daerah", "Mempercepat lahirnya kader ulama dan tokoh berakhlak mulia", "Membatasi perdagangan internasional", "Mengubah sistem kerajaan menjadi demokrasi"],
+                                answer: 1,
+                                explanation: "Pesantren (seperti Ampel Denta dan Giri) menjadi pusat pengkaderan ulama yang menyebarkan Islam ke seluruh pelosok Nusantara."
+                            },
+                            {
+                                q: "Akulturasi budaya pada arsitektur masjid kuno di Nusantara ditunjukkan oleh ciri...",
+                                options: ["Kubah kaca modern", "Atap berbentuk tumpang (meru) seperti bangunan Hindu-Buddha", "Menara baja yang sangat tinggi", "Penggunaan lampu neon warna-warni"],
+                                answer: 1,
+                                explanation: "Atap tumpang tiga atau lima pada masjid kuno (seperti Masjid Agung Demak) merupakan akulturasi dengan seni bangunan lokal."
+                            },
+                            {
+                                q: "Hubungan antara pernikahan pedagang Muslim dengan putri bangsawan lokal terhadap penyebaran Islam adalah...",
+                                options: ["Menyebabkan konflik keluarga kerajaan", "Mempercepat terbentuknya keluarga Muslim dan memperkuat posisi dakwah di kalangan elit", "Menghambat jalur perdagangan laut", "Membuat Islam hanya dianut oleh pedagang asing"],
+                                answer: 1,
+                                explanation: "Pernikahan dengan keluarga bangsawan atau adipati mempermudah lahirnya generasi Muslim dan memperluas pengaruh Islam secara damai."
+                            }
+                        ]
+                    },
+                    mahir: {
+                        name: "Mahir",
+                        icon: "🌳",
+                        tp: [
+                            "Mengevaluasi relevansi metode dakwah Wali Songo dalam konteks masyarakat digital yang majemuk.",
+                            "Mengintegrasikan nilai-nilai Kurikulum Berbasis Cinta (KBC)—seperti cinta Allah, sesama, dan budaya—dalam refleksi sejarah.",
+                            "Merancang gagasan dakwah kreatif dan moderat untuk generasi Z."
+                        ],
+                        petunjuk: [
+                            "Baca materi reflektif dengan kacamata kritis dan hubungkan dengan tantangan masa kini.",
+                            "Pada LKPD Mahir, tuangkan gagasan kreatif dan refleksi mendalammu terkait nilai KBC.",
+                            "Selesaikan 5 soal HOTS (Higher Order Thinking Skills) pada menu Kuis."
+                        ],
+                        materi: [
+                            {
+                                title: "1. Historiografi & Moderasi Beragama",
+                                icon: "🌐",
+                                body: "Perbedaan teori masuknya Islam justru mengajarkan kita bahwa <strong>Islam Nusantara adalah hasil perjumpaan peradaban global</strong> (Arab, India, Persia, Cina) yang menyatu harmonis dengan kearifan lokal. Ini adalah fondasi kuat dari <em>Islam Wasathiyah</em> (moderasi beragama)."
+                            },
+                            {
+                                title: "2. Kurikulum Berbasis Cinta (KBC) dalam Jejak Wali Songo",
+                                icon: "❤️",
+                                body: "Dakwah Wali Songo mencerminkan <em>Panca Cinta</em>: <strong>Cinta kepada Allah & Rasul</strong> (ibadah tulus), <strong>Cinta Ilmu</strong> (pesantren), <strong>Cinta Diri & Sesama</strong> (menolong kaum dhuafa seperti Sunan Drajat dengan filosofi <em>Menehono teken marang wong kang wuto</em>), dan <strong>Cinta Tanah Air</strong> (merawat budaya lokal)."
+                            },
+                            {
+                                title: "3. Kontekstualisasi di Era Digital",
+                                icon: "📱",
+                                body: "Jika dahulu media dakwah adalah wayang dan suluk, hari ini medianya adalah <strong>konten digital, podcast, desain visual, dan media sosial</strong>. Tantangannya tetap sama: bagaimana menyampaikan kebenaran Islam dengan bahasa yang lembut, merangkul, dan tidak memecah belah."
+                            }
+                        ],
+                        lkpd: {
+                            title: "LKPD Mahir: Refleksi Nilai KBC & Proyek Gagasan Kreatif",
+                            instruction: "Tunjukkan kemampuan berpikir kritis dan kreativitasmu dalam menjawab tantangan berikut!",
+                            prompts: [
+                                { id: "s1_m_1", label: "1. Refleksi KBC: Menurutmu, mengapa pendekatan 'cinta dan kelembutan' Wali Songo lebih efektif bertahan ratusan tahun dibanding pendekatan kekerasan?", placeholder: "Tuliskan analisis reflektifmu..." },
+                                { id: "s1_m_2", label: "2. Filosofi Sunan Drajat 'Menehono sego marang wong kang luwe' (Berilah makan orang yang lapar) menekankan kepekaan sosial. Apa relevansinya dengan isu kemiskinan atau perundungan di sekitar kita?", placeholder: "Analisis keterkaitannya..." },
+                                { id: "s1_m_3", label: "3. Rancang 1 ide konten dakwah kreatif untuk media sosial (TikTok/Instagram) yang meniru semangat akulturasi Wali Songo!", placeholder: "Sebutkan judul konten, format, dan pesan utamanya..." }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                q: "Adanya beragam teori masuknya Islam (Arab, Gujarat, Persia, Cina) sebaiknya disikapi secara kritis sebagai bukti bahwa...",
+                                options: ["Sejarah Islam di Indonesia tidak jelas dan meragukan", "Islam masuk melalui jaringan perdagangan dan pertukaran budaya global yang dinamis", "Hanya satu teori yang mutlak benar dan lainnya harus ditolak", "Masyarakat Nusantara tidak memiliki budaya asli sebelum Islam datang"],
+                                answer: 1,
+                                explanation: "Keragaman teori menunjukkan Nusantara berada di jalur perdagangan internasional strategis yang mempertemukan berbagai peradaban Muslim."
+                            },
+                            {
+                                q: "Ajaran Sunan Drajat 'Menehono payung marang wong kang kodanan' (berilah payung kepada orang yang kehujanan) apabila dikontekstualisasikan dalam Kurikulum Berbasis Cinta (KBC) mengandung nilai...",
+                                options: ["Individualisme dalam beribadah", "Cinta sesama melalui kepedulian dan perlindungan sosial", "Persaingan ekonomi antar kelompok", "Eksklusivitas komunitas Muslim saja"],
+                                answer: 1,
+                                explanation: "Falsafah Sunan Drajat tersebut mengajarkan empati, solidaritas, dan cinta kasih kepada sesama manusia yang membutuhkan pertolongan."
+                            },
+                            {
+                                q: "Dalam era digital yang penuh dengan perdebatan keras di media sosial, prinsip dakwah Wali Songo yang paling relevan untuk diterapkan oleh pelajar adalah...",
+                                options: ["Membalas komentar kasar dengan hujatan yang lebih keras", "Menyampaikan pesan kebaikan dengan bahasa yang santun, adaptif, dan merangkul", "Menutup diri sepenuhnya dari perkembangan teknologi", "Memaksakan satu pendapat budaya kepada seluruh netizen"],
+                                answer: 1,
+                                explanation: "Wali Songo dikenal adaptif dengan budaya setempat dan selalu menggunakan pendekatan yang menyejukkan, sangat relevan untuk literasi digital."
+                            },
+                            {
+                                q: "Konsep 'akulturasi tanpa asimilasi negatif' yang dicontohkan oleh arsitektur masjid kuno Jawa berarti...",
+                                options: ["Menghapus seluruh budaya lokal karena dianggap sesat", "Memadukan unsur budaya lokal yang baik selama tidak bertentangan dengan akidah Islam", "Menggabungkan semua ajaran agama menjadi satu keyakinan baru", "Membangun masjid dengan biaya yang semahal mungkin"],
+                                answer: 1,
+                                explanation: "Akulturasi Islam mengambil bentuk luar budaya lokal (seperti atap tumpang) namun mengisinya dengan substansi tauhid dan ibadah."
+                            },
+                            {
+                                q: "Jika kamu diminta mengkritisi fenomena 'dakwah yang mencaci maki' di era modern berdasarkan sejarah masuknya Islam di Nusantara, kesimpulan paling tepat adalah...",
+                                options: ["Cara tersebut sesuai dengan sejarah Wali Songo", "Cara tersebut bertentangan dengan etos damai dan hikmah yang membuat Islam diterima luas di Nusantara", "Mencaci maki diperlukan agar masyarakat takut", "Sejarah masa lalu tidak memiliki hubungan dengan etika modern"],
+                                answer: 1,
+                                explanation: "Keberhasilan Islam di Nusantara justru bertumpu pada kelembutan akhlak (bil hikmah wal mau'izhatil hasanah), bukan paksaan atau cacian."
+                            }
+                        ]
+                    }
+                }
+            },
+            s2: {
+                title: "Perjuangan Dakwah Nabi Muhammad SAW (Makkah & Madinah) & Khulafaur Rasyidin",
+                shortTitle: "Semester 2",
+                levels: {
+                    pemula: {
+                        name: "Pemula",
+                        icon: "🌱",
+                        tp: [
+                            "Membedakan dua periode dakwah Nabi Muhammad SAW: Periode Makkah dan Periode Madinah.",
+                            "Menyebutkan tahap dakwah Nabi di Makkah (sembunyi-sembunyi dan terang-terangan).",
+                            "Mengenal 4 Khalifah dalam Khulafaur Rasyidin secara berurutan."
+                        ],
+                        petunjuk: [
+                            "Perhatikan urutan waktu dari Makkah, Hijrah ke Madinah, hingga masa Khulafaur Rasyidin.",
+                            "Isi kotak LKPD dengan fakta-fakta dasar yang mudah diingat.",
+                            "Kerjakan 5 soal kuis untuk menguji ingatanmu."
+                        ],
+                        materi: [
+                            {
+                                title: "1. Dakwah Periode Makkah (±13 Tahun)",
+                                icon: "🕋",
+                                body: "Fokus utama di Makkah adalah <strong>penguatan tauhid (akidah)</strong> dan perbaikan akhlak. Dakwah dimulai secara <strong>sembunyi-sembunyi</strong> selama 3 tahun kepada keluarga dan sahabat dekat (Assabiqunal Awwalun), kemudian dilakukan secara <strong>terang-terangan</strong>."
+                            },
+                            {
+                                title: "2. Dakwah Periode Madinah (±10 Tahun)",
+                                icon: "🕌",
+                                body: "Setelah peristiwa <strong>Hijrah (622 M)</strong>, Nabi Muhammad SAW fokus membangun masyarakat madani: mendirikan <strong>Masjid Nabawi</strong>, mempersaudarakan kaum Muhajirin dan Anshar, serta menyusun <strong>Piagam Madinah</strong>."
+                            },
+                            {
+                                title: "3. Empat Khulafaur Rasyidin",
+                                icon: "⭐",
+                                body: "Setelah Nabi wafat, kepemimpinan umat dilanjutkan oleh 4 sahabat mulia: <strong>1. Abu Bakar Ash-Shiddiq</strong>, <strong>2. Umar bin Khattab</strong>, <strong>3. Utsman bin Affan</strong>, dan <strong>4. Ali bin Abi Thalib</strong>."
+                            }
+                        ],
+                        lkpd: {
+                            title: "LKPD Pemula: Urutan Waktu & Tokoh Utama",
+                            instruction: "Lengkapi data sejarah berikut secara singkat dan tepat!",
+                            prompts: [
+                                { id: "s2_p_1", label: "1. Sebutkan 2 fokus utama dakwah Nabi Muhammad SAW pada Periode Makkah!", placeholder: "Contoh: Mengajarkan tauhid..." },
+                                { id: "s2_p_2", label: "2. Apa langkah pertama yang dilakukan Nabi setibanya di Madinah setelah hijrah?", placeholder: "Contoh: Membangun masjid..." },
+                                { id: "s2_p_3", label: "3. Urutkan nama 4 Khulafaur Rasyidin dari yang pertama hingga keempat!", placeholder: "1. ... 2. ... 3. ... 4. ..." }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                q: "Berapa lama kira-kira Nabi Muhammad SAW melaksanakan dakwah di Kota Makkah?",
+                                options: ["5 tahun", "10 tahun", "13 tahun", "23 tahun"],
+                                answer: 2,
+                                explanation: "Dakwah Nabi di Makkah berlangsung sekitar 13 tahun, sedangkan di Madinah sekitar 10 tahun (total 23 tahun)."
+                            },
+                            {
+                                q: "Golongan sahabat yang pertama kali masuk Islam pada masa dakwah sembunyi-sembunyi disebut...",
+                                options: ["Anshar", "Assabiqunal Awwalun", "Khulafaur Rasyidin", "Tabi'in"],
+                                answer: 1,
+                                explanation: "Assabiqunal Awwalun adalah orang-orang yang terdahulu dan pertama kali masuk Islam, seperti Khadijah, Ali, Abu Bakar, dan Zaid bin Haritsah."
+                            },
+                            {
+                                q: "Penduduk asli Kota Madinah yang menyambut hangat kedatangan kaum Muhajirin disebut kaum...",
+                                options: ["Anshar", "Quraisy", "Badui", "Muhajirin"],
+                                answer: 0,
+                                explanation: "Kaum Anshar (penolong) adalah penduduk asli Madinah yang membantu dan memuliakan kaum Muhajirin (pendatang dari Makkah)."
+                            },
+                            {
+                                q: "Khalifah pertama yang menggantikan kepemimpinan umat Islam setelah wafatnya Rasulullah SAW adalah...",
+                                options: ["Umar bin Khattab", "Utsman bin Affan", "Abu Bakar Ash-Shiddiq", "Ali bin Abi Thalib"],
+                                answer: 2,
+                                explanation: "Abu Bakar Ash-Shiddiq dipilih sebagai khalifah pertama (memerintah tahun 632–634 M)."
+                            },
+                            {
+                                q: "Jasa besar Khalifah Utsman bin Affan yang sangat kita rasakan hingga hari ini adalah...",
+                                options: ["Menetapkan tahun Hijriah", "Membukukan/standarisasi Mushaf Al-Qur'an (Mushaf Utsmani)", "Membangun Masjid Nabawi", "Mendirikan kota Baghdad"],
+                                answer: 1,
+                                explanation: "Utsman bin Affan menyeragamkan penulisan dan bacaan Al-Qur'an ke dalam satu mushaf standar agar tidak terjadi perselisihan."
+                            }
+                        ]
+                    },
+                    berkembang: {
+                        name: "Berkembang",
+                        icon: "🌿",
+                        tp: [
+                            "Menjelaskan strategi persaudaraan Muhajirin-Anshar dan fungsi Piagam Madinah bagi kerukunan masyarakat.",
+                            "Membandingkan fokus kepemimpinan masing-masing Khulafaur Rasyidin.",
+                            "Meneladani sifat jujur, adil, dermawan, dan berani dari para sahabat Nabi."
+                        ],
+                        petunjuk: [
+                            "Pahami mengapa strategi Nabi di Makkah berbeda dengan strategi di Madinah.",
+                            "Tuliskan jawaban analitismu pada kotak LKPD yang tersedia.",
+                            "Kerjakan 5 soal kuis tingkat Berkembang."
+                        ],
+                        materi: [
+                            {
+                                title: "1. Piagam Madinah: Konstitusi Kebhinekaan",
+                                icon: "📜",
+                                body: "Di Madinah yang dihuni oleh umat Islam, Yahudi, dan suku-suku Arab, Nabi menyusun <strong>Piagam Madinah (Shahifatul Madinah)</strong>. Dokumen ini menjamin kebebasan beragama, keadilan hukum, dan kewajiban bersama membela kota dari ancaman luar."
+                            },
+                            {
+                                title: "2. Strategi Hijrah & Persaudaraan",
+                                icon: "🤲",
+                                body: "Mempersaudarakan kaum Muhajirin (yang meninggalkan hartanya di Makkah) dengan kaum Anshar berhasil mengatasi krisis ekonomi sekaligus menghilangkan sekat kesukuan jahiliyah."
+                            },
+                            {
+                                title: "3. Karakter Unggul Khulafaur Rasyidin",
+                                icon: "⚖️",
+                                body: "<strong>Abu Bakar</strong>: Tegas menjaga persatuan & kodifikasi awal Al-Qur'an. <strong>Umar</strong>: Adil, menetapkan kalender Hijriah & sistem pemerintahan. <strong>Utsman</strong>: Dermawan & standarisasi Mushaf. <strong>Ali</strong>: Cerdas, pemberani & pengembang ilmu bahasa."
+                            }
+                        ],
+                        lkpd: {
+                            title: "LKPD Berkembang: Analisis Strategi & Keteladanan Sahabat",
+                            instruction: "Jawablah pertanyaan berikut dengan menjelaskan alasan dan dampaknya!",
+                            prompts: [
+                                { id: "s2_b_1", label: "1. Mengapa Nabi Muhammad SAW mempersaudarakan kaum Muhajirin dan Anshar sebelum membangun kekuatan ekonomi Madinah?", placeholder: "Jelaskan dampaknya bagi masyarakat..." },
+                                { id: "s2_b_2", label: "2. Sebutkan 2 nilai keadilan atau toleransi yang terdapat dalam Piagam Madinah!", placeholder: "Tuliskan nilai-nilainya..." },
+                                { id: "s2_b_3", label: "3. Dari 4 Khulafaur Rasyidin, sifat siapa yang paling ingin kamu teladani di kelas? Mengapa?", placeholder: "Jelaskan pilihanmu..." }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                q: "Perbedaan mendasar antara strategi dakwah Nabi di Makkah dan di Madinah terletak pada...",
+                                options: ["Di Makkah fokus pada akidah/tauhid, sedangkan di Madinah fokus pada pembentukan masyarakat, hukum, dan negara", "Di Makkah menggunakan perang, di Madinah sembunyi-sembunyi", "Di Makkah hanya untuk kaum kaya, di Madinah untuk kaum miskin", "Tidak ada perbedaan sama sekali antara keduanya"],
+                                answer: 0,
+                                explanation: "Di Makkah umat Islam masih minoritas sehingga fokus memperkuat iman. Di Madinah, Nabi membangun tatanan sosial, hukum, dan peradaban."
+                            },
+                            {
+                                q: "Mengapa Piagam Madinah sering disebut sebagai salah satu konstitusi tertulis tertua di dunia yang menjunjung HAM?",
+                                options: ["Karena hanya membela kepentingan suku Quraisy", "Karena menjamin kebebasan beragama, kesetaraan warga, dan keadilan hukum bagi seluruh penduduk Madinah", "Karena menghapus semua aturan adat yang ada", "Karena mewajibkan seluruh warga non-Muslim pindah kota"],
+                                answer: 1,
+                                explanation: "Piagam Madinah melindungi hak-hak semua warga tanpa memandang agama (Muslim maupun Yahudi) dalam satu kesepakatan bersama."
+                            },
+                            {
+                                q: "Khalifah yang berjasa besar menetapkan penanggalan Kalender Hijriah serta membangun sistem administrasi negara yang modern adalah...",
+                                options: ["Abu Bakar Ash-Shiddiq", "Umar bin Khattab", "Utsman bin Affan", "Ali bin Abi Thalib"],
+                                answer: 1,
+                                explanation: "Umar bin Khattab menetapkan tahun Hijriah dimulai dari peristiwa hijrah Nabi dan menata lembaga negara (diwan)."
+                            },
+                            {
+                                q: "Salah satu alasan utama dibentuknya tim pengumpulan Al-Qur'an pada masa Khalifah Abu Bakar Ash-Shiddiq adalah...",
+                                options: ["Banyaknya penghafal Al-Qur'an (huffazh) yang gugur dalam Perang Yamamah", "Al-Qur'an tidak boleh dibaca lagi", "Permintaan dari raja Romawi", "Untuk mengganti bahasa Al-Qur'an"],
+                                answer: 0,
+                                explanation: "Gugurnya sekitar 70 penghafal Al-Qur'an dalam Perang Yamamah mendorong Umar mengusulkan kepada Abu Bakar agar Al-Qur'an dikumpulkan."
+                            },
+                            {
+                                q: "Pada masa Khalifah Ali bin Abi Thalib, ia memerintahkan penyusunan kaidah bahasa Arab (ilmu nahwu) kepada Abul Aswad ad-Duali dengan tujuan...",
+                                options: ["Membuat bahasa Arab lebih sulit dipelajari", "Menjaga keaslian bacaan dan pemahaman Al-Qur'an bagi umat Islam non-Arab", "Menghapuskan bahasa daerah di luar Arab", "Mengurangi jumlah pelajar di masjid"],
+                                answer: 1,
+                                explanation: "Meluasnya wilayah Islam membuat banyak umat non-Arab membaca Al-Qur'an, sehingga diperlukan kaidah tata bahasa untuk mencegah kesalahan baca."
+                            }
+                        ]
+                    },
+                    mahir: {
+                        name: "Mahir",
+                        icon: "🌳",
+                        tp: [
+                            "Menganalisis substansi Piagam Madinah dan relevansinya dengan Pancasila serta kebhinekaan Indonesia.",
+                            "Merefleksikan peristiwa Fathu Makkah (Pembebasan Makkah) sebagai puncak akhlak pemaaf berbasis cinta.",
+                            "Merumuskan pelajaran kepemimpinan dari Khulafaur Rasyidin untuk tantangan generasi muda saat ini."
+                        ],
+                        petunjuk: [
+                            "Hubungkan peristiwa sejarah klasik dengan nilai-nilai kebangsaan dan kemanusiaan universal.",
+                            "Tuliskan esai reflektif yang mendalam pada bagian LKPD Mahir.",
+                            "Selesaikan 5 soal kuis HOTS untuk menguji kedalaman analisismu."
+                        ],
+                        materi: [
+                            {
+                                title: "1. Fathu Makkah: Kemenangan Tanpa Dendam",
+                                icon: "🕊️",
+                                body: "Saat Nabi Muhammad SAW kembali ke Makkah sebagai pemenang (630 M), beliau tidak membalas dendam kepada kaum Quraisy yang dulu menyiksa dan mengusirnya. Beliau bersabda: <em>'Pergilah, kalian semua bebas.'</em> Ini adalah puncak ajaran <strong>Kurikulum Berbasis Cinta (KBC)</strong>: cinta mampu mengalahkan kebencian."
+                            },
+                            {
+                                title: "2. Piagam Madinah & Pancasila",
+                                icon: "🇮🇩",
+                                body: "Semangat Piagam Madinah yang menyatukan berbagai suku dan agama dalam satu <em>ummah</em> (bangsa) sangat sejalan dengan semangat <strong>Bhinneka Tunggal Ika</strong> dan sila-sila Pancasila di Indonesia."
+                            },
+                            {
+                                title: "3. Etika Kepemimpinan Khulafaur Rasyidin",
+                                icon: "👑",
+                                body: "Keempat khalifah mengajarkan bahwa kepemimpinan adalah <strong>amanah, bukan hak istimewa</strong>. Mereka hidup sederhana, terbuka terhadap kritik rakyat, dan mengutamakan musyawarah (<em>syura</em>)."
+                            }
+                        ],
+                        lkpd: {
+                            title: "LKPD Mahir: Esai Reflektif Kebangsaan & Kepemimpinan",
+                            instruction: "Kembangkan analisismu dengan menghubungkan sejarah Islam dan realitas masa kini!",
+                            prompts: [
+                                { id: "s2_m_1", label: "1. Analisis perbandingan: Apa persamaan nilai antara 'Piagam Madinah' dan semboyan 'Bhinneka Tunggal Ika' di Indonesia?", placeholder: "Tuliskan analisismu..." },
+                                { id: "s2_m_2", label: "2. Refleksi KBC: Mengapa sikap memaafkan Nabi pada peristiwa Fathu Makkah jauh lebih sulit namun lebih mulia dibanding membalas dendam?", placeholder: "Tuliskan refleksimu..." },
+                                { id: "s2_m_3", label: "3. Bayangkan kamu menjadi ketua OSIS. Pilih 2 prinsip kepemimpinan Khulafaur Rasyidin yang akan kamu terapkan untuk mengatasi perpecahan di sekolah!", placeholder: "Uraikan strategimu..." }
+                            ]
+                        },
+                        quiz: [
+                            {
+                                q: "Sikap Nabi Muhammad SAW saat Fathu Makkah yang membebaskan musuh-musuhnya tanpa balas dendam mencerminkan nilai luhur bahwa...",
+                                options: ["Kekuatan militer adalah segalanya", "Kemenangan sejati adalah mengalahkan hawa nafsu dan menebarkan kasih sayang (rahmatan lil alamin)", "Hukum tidak berlaku bagi penguasa", "Musuh harus selalu dibiarkan berkuasa"],
+                                answer: 1,
+                                explanation: "Pengampunan massal pada Fathu Makkah membuktikan misi utama Islam adalah menebarkan rahmat dan kedamaian bagi seluruh alam."
+                            },
+                            {
+                                q: "Relevansi paling kuat antara konsep 'ummah' dalam Piagam Madinah dengan kehidupan bernegara di Indonesia adalah...",
+                                options: ["Menyeragamkan semua suku menjadi satu suku saja", "Membangun persatuan kebangsaan yang melindungi keberagaman agama dan budaya", "Menolak kerja sama dengan warga yang berbeda keyakinan", "Memisahkan aturan sosial dari nilai-nilai moral"],
+                                answer: 1,
+                                explanation: "Piagam Madinah mempersatukan umat Islam, Yahudi, dan suku lain sebagai satu komunitas yang saling melindungi, serupa dengan Bhinneka Tunggal Ika."
+                            },
+                            {
+                                q: "Dalam salah satu pidatonya, Khalifah Abu Bakar berkata: 'Jika aku benar maka bantulah aku, dan jika aku salah maka luruskanlah aku.' Pernyataan ini mengandung prinsip kepemimpinan modern berupa...",
+                                options: ["Otoritarianisme", "Akuntabilitas, kerendahan hati, dan keterbukaan terhadap kritik", "Penghindaran tanggung jawab", "Politik dinasti"],
+                                answer: 1,
+                                explanation: "Pernyataan Abu Bakar menegaskan bahwa seorang pemimpin wajib terbuka terhadap koreksi dan bertanggung jawab di hadapan rakyat dan Allah."
+                            },
+                            {
+                                q: "Peristiwa Hijrah Nabi dari Makkah ke Madinah jika dimaknai secara kontekstual bagi seorang pelajar kelas X saat ini berarti...",
+                                options: ["Harus selalu pindah sekolah setiap semester", "Bertransformasi dari kebiasaan negatif menuju akhlak, disiplin, dan prestasi yang lebih baik", "Menghindari semua tantangan hidup", "Hanya belajar dari buku-buku lama"],
+                                answer: 1,
+                                explanation: "Makna hakiki hijrah bagi generasi muda adalah perpindahan mental dan perilaku menuju kebaikan yang lebih produktif."
+                            },
+                            {
+                                q: "Mengapa praktik 'musyawarah' (syura) yang diterapkan Nabi dan Khulafaur Rasyidin sangat penting dalam mencegah konflik di masyarakat majemuk?",
+                                options: ["Karena keputusan hanya diambil oleh orang yang paling kaya", "Karena musyawarah memberi ruang aspirasi yang setara sehingga keputusan lebih adil dan diterima bersama", "Karena musyawarah memperlambat semua pekerjaan", "Karena dapat memaksakan kehendak mayoritas"],
+                                answer: 1,
+                                explanation: "Syura membangun rasa memiliki bersama, menghormati perbedaan pendapat, dan menghasilkan solusi yang bijaksana."
+                            }
+                        ]
+                    }
+                }
+            }
+        };
+
+        // ============================================================
+        // STATE APLIKASI
+        // ============================================================
+        let state = {
+            semester: 's1',
+            level: 'pemula',
+            tab: 'tp',
+            studentName: '',
+            scores: {}, // Format: { "s1_pemula": 100, ... }
+            lkpdAnswers: {}, // Format: { "s1_p_1": "jawaban..." }
+            quizState: {
+                currentIndex: 0,
+                selectedAnswers: {}, // index soal -> index pilihan
+                finished: false
+            }
+        };
+
+        // Load data dari localStorage saat halaman dibuka
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('pai_k10_kbc_state');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.studentName = parsed.studentName || '';
+                    state.scores = parsed.scores || {};
+                    state.lkpdAnswers = parsed.lkpdAnswers || {};
+                }
+            } catch (e) {
+                console.error("Gagal memuat localStorage", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('pai_k10_kbc_state', JSON.stringify({
+                    studentName: state.studentName,
+                    scores: state.scores,
+                    lkpdAnswers: state.lkpdAnswers
+                }));
+            } catch (e) {
+                console.error("Gagal menyimpan localStorage", e);
+            }
+        }
+
+        // Toast notification (menggantikan alert)
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Modal Nama Siswa
+        function openNameModal() {
+            const modal = document.getElementById('name-modal');
+            const input = document.getElementById('student-name-input');
+            input.value = state.studentName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            input.focus();
+        }
+
+        function closeNameModal() {
+            const modal = document.getElementById('name-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveStudentName() {
+            const val = document.getElementById('student-name-input').value.trim();
+            state.studentName = val;
+            saveState();
+            updateHeaderName();
+            closeNameModal();
+            showToast(val ? `Halo, ${val}! Selamat belajar.` : 'Nama siswa dikosongkan.', '👋');
+            if (state.tab === 'lkpd') renderTabContent();
+        }
+
+        function updateHeaderName() {
+            const el = document.getElementById('header-student-name');
+            el.textContent = state.studentName ? `Siswa: ${state.studentName}` : 'Siswa: Belum diisi';
+        }
+
+        // Navigasi Utama
+        function selectSemester(sem) {
+            state.semester = sem;
+            resetQuiz();
+            renderAll();
+        }
+
+        function selectLevel(lvl) {
+            state.level = lvl;
+            resetQuiz();
+            renderAll();
+        }
+
+        function selectTab(tab) {
+            state.tab = tab;
+            renderTabs();
+            renderTabContent();
+        }
+
+        function resetQuiz() {
+            state.quizState = {
+                currentIndex: 0,
+                selectedAnswers: {},
+                finished: false
+            };
+        }
+
+        // Update UI Pemilih & Banner
+        function renderSelectors() {
+            // Tombol Semester
+            ['s1', 's2'].forEach(s => {
+                const btn = document.getElementById(`btn-${s}`);
+                if (state.semester === s) {
+                    btn.className = "semester-btn text-left p-4 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 shadow-sm transition-all duration-200";
+                } else {
+                    btn.className = "semester-btn text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-emerald-300 transition-all duration-200";
+                }
+            });
+
+            // Tombol Level & Skor
+            ['pemula', 'berkembang', 'mahir'].forEach(l => {
+                const btn = document.getElementById(`btn-lvl-${l}`);
+                const scoreEl = document.getElementById(`score-${l}`);
+                const key = `${state.semester}_${l}`;
+                const best = state.scores[key];
+                scoreEl.textContent = best !== undefined ? `Skor Tertinggi: ${best}` : 'Skor: Belum dicoba';
+
+                if (state.level === l) {
+                    btn.className = "level-btn text-left p-3.5 rounded-xl border-2 border-gold-500 bg-cream-100 shadow-sm transition-all duration-200";
+                } else {
+                    btn.className = "level-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-gold-400/60 transition-all duration-200";
+                }
+            });
+
+            // Banner Konteks
+            const semData = DATA[state.semester];
+            const lvlData = semData.levels[state.level];
+            const bestKey = `${state.semester}_${state.level}`;
+            document.getElementById('banner-meta').textContent = `${semData.shortTitle} • Tingkat ${lvlData.icon} ${lvlData.name}`;
+            document.getElementById('banner-title').textContent = semData.title;
+            document.getElementById('banner-best-score').textContent = state.scores[bestKey] !== undefined ? state.scores[bestKey] : '-';
+        }
+
+        function renderTabs() {
+            const tabs = ['tp', 'materi', 'lkpd', 'kuis'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (state.tab === t) {
+                    btn.className = "tab-btn whitespace-nowrap px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 border-2 border-emerald-800 bg-emerald-800 text-white shadow-md";
+                } else {
+                    btn.className = "tab-btn whitespace-nowrap px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 border border-gray-200 bg-white text-gray-700 hover:bg-emerald-50 hover:text-emerald-900";
+                }
+            });
+        }
+
+        // Render Konten Tab Dinamis
+        function renderTabContent() {
+            const container = document.getElementById('tab-content');
+            const semData = DATA[state.semester];
+            const lvlData = semData.levels[state.level];
+
+            if (state.tab === 'tp') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 fade-in">
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl">🎯</span>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 text-lg">Tujuan Pembelajaran (TP)</h3>
+                                    <p class="text-xs text-gray-500">Khusus Tingkat ${lvlData.name}</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-3">
+                                ${lvlData.tp.map((item, idx) => `
+                                    <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed bg-cream-50 p-3 rounded-xl border border-cream-200/70">
+                                        <span class="w-6 h-6 shrink-0 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">💡</span>
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 text-lg">Petunjuk Belajar</h3>
+                                        <p class="text-xs text-gray-500">Langkah-langkah menggunakan aplikasi</p>
+                                    </div>
+                                </div>
+                                <ul class="space-y-3 mb-6">
+                                    ${lvlData.petunjuk.map(item => `
+                                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed">
+                                            <span class="text-gold-600 font-bold mt-0.5">✓</span>
+                                            <span>${item}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            <button onclick="selectTab('materi')" class="w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm transition shadow-sm">
+                                Lanjut ke Materi Ringkas →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.tab === 'materi') {
+                container.innerHTML = `
+                    <div class="fade-in">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                            ${lvlData.materi.map(card => `
+                                <div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 hover:shadow-md transition flex flex-col">
+                                    <div class="text-3xl mb-3">${card.icon}</div>
+                                    <h3 class="font-bold text-emerald-900 text-base mb-2">${card.title}</h3>
+                                    <p class="text-sm text-gray-700 leading-relaxed">${card.body}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="text-sm text-emerald-900">
+                                <strong>Sudah paham materi di atas?</strong> Yuk, perdalam pemahamanmu dengan mengisi LKPD Berdiferensiasi!
+                            </div>
+                            <button onclick="selectTab('lkpd')" class="whitespace-nowrap px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm transition shadow-sm">
+                                Buka LKPD →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.tab === 'lkpd') {
+                const lkpd = lvlData.lkpd;
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200 fade-in print-card">
+                        <!-- Header Khusus Cetak -->
+                        <div class="print-only border-b-2 border-gray-800 pb-4 mb-6">
+                            <h2 class="text-xl font-bold text-black">LEMBAR KERJA PESERTA DIDIK (LKPD) PAI KELAS X</h2>
+                            <p class="text-sm text-gray-700">Kurikulum Merdeka & KBC • Oleh: LAILATUL CHASANAH</p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+                                <div><strong>Nama Siswa:</strong> ${state.studentName || '........................'}</div>
+                                <div><strong>Semester / Level:</strong> ${semData.shortTitle} / ${lvlData.name}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 no-print">
+                            <div>
+                                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cream-100 text-emerald-900 border border-cream-200 mb-2">
+                                    ${lvlData.icon} Tingkat ${lvlData.name} • ${semData.shortTitle}
+                                </span>
+                                <h3 class="text-xl font-bold text-gray-900">${lkpd.title}</h3>
+                                <p class="text-sm text-gray-600 mt-1">${lkpd.instruction}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="copyLkpdAnswers()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-emerald-900 font-bold text-xs border border-cream-200 transition flex items-center gap-1.5">
+                                    📋 Salin Jawaban
+                                </button>
+                                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs transition flex items-center gap-1.5">
+                                    🖨️ Cetak / Print LKPD
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5">
+                            ${lkpd.prompts.map(p => `
+                                <div>
+                                    <label for="${p.id}" class="block font-bold text-sm text-gray-800 mb-2">${p.label}</label>
+                                    <textarea
+                                        id="${p.id}"
+                                        oninput="saveLkpdInput('${p.id}', this.value)"
+                                        rows="3"
+                                        placeholder="${p.placeholder}"
+                                        class="w-full p-3.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none text-sm text-gray-800 bg-cream-50/40"
+                                    >${state.lkpdAnswers[p.id] || ''}</textarea>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+                            <p class="text-xs text-gray-500">💡 Jawabanmu tersimpan otomatis di perangkat ini.</p>
+                            <button onclick="selectTab('kuis')" class="px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition shadow-sm">
+                                Lanjut ke Kuis Interaktif →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.tab === 'kuis') {
+                renderQuiz(container, lvlData.quiz, lvlData.name, semData.shortTitle);
+            }
+        }
+
+        function saveLkpdInput(id, val) {
+            state.lkpdAnswers[id] = val;
+            saveState();
+        }
+
+        function copyLkpdAnswers() {
+            const semData = DATA[state.semester];
+            const lvlData = semData.levels[state.level];
+            let text = `LKPD PAI KELAS X - ${semData.shortTitle} (${lvlData.name})\n`;
+            text += `Nama Siswa: ${state.studentName || 'Belum diisi'}\n`;
+            text += `Media oleh: LAILATUL CHASANAH\n`;
+            text += `----------------------------------------\n\n`;
+
+            lvlData.lkpd.prompts.forEach(p => {
+                text += `${p.label}\nJawaban: ${state.lkpdAnswers[p.id] || '(Belum dijawab)'}\n\n`;
+            });
+
+            // Menggunakan metode aman iFrame (execCommand)
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Jawaban LKPD berhasil disalin ke clipboard!', '📋');
+        }
+
+        // Logika Kuis Interaktif
+        function renderQuiz(container, questions, levelName, semShort) {
+            if (state.quizState.finished) {
+                let correctCount = 0;
+                questions.forEach((q, idx) => {
+                    if (state.quizState.selectedAnswers[idx] === q.answer) correctCount++;
+                });
+                const finalScore = Math.round((correctCount / questions.length) * 100);
+
+                // Simpan skor tertinggi
+                const key = `${state.semester}_${state.level}`;
+                if (state.scores[key] === undefined || finalScore > state.scores[key]) {
+                    state.scores[key] = finalScore;
+                    saveState();
+                    renderSelectors();
+                }
+
+                let predicate = finalScore >= 80 ? 'Mumtaz! Luar Biasa! 🌟' : finalScore >= 60 ? 'Bagus! Terus Tingkatkan! 👍' : 'Jangan Menyerah, Ayo Pelajari Lagi! 💪';
+
+                container.innerHTML = `
+                    <div class="fade-in space-y-6">
+                        <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 text-white rounded-2xl p-6 sm:p-8 text-center shadow-lg border-b-4 border-gold-400">
+                            <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Hasil Kuis • ${semShort} • Tingkat ${levelName}</p>
+                            <div class="text-5xl sm:text-6xl font-extrabold my-3">${finalScore}</div>
+                            <p class="text-lg font-bold text-cream-100 mb-1">${predicate}</p>
+                            <p class="text-sm text-emerald-100 mb-6">Kamu menjawab benar <strong>${correctCount}</strong> dari <strong>${questions.length}</strong> soal.</p>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button onclick="retryQuiz()" class="px-5 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-sm hover:bg-cream-100 transition shadow">
+                                    🔄 Ulangi Kuis
+                                </button>
+                                <button onclick="selectTab('materi')" class="px-5 py-2.5 rounded-xl bg-gold-400 text-emerald-950 font-bold text-sm hover:bg-gold-500 transition shadow">
+                                    📚 Review Materi
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                📖 Pembahasan Lengkap
+                            </h3>
+                            <div class="space-y-4">
+                                ${questions.map((q, idx) => {
+                                    const userAns = state.quizState.selectedAnswers[idx];
+                                    const isCorrect = userAns === q.answer;
+                                    return `
+                                        <div class="p-4 rounded-xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/50' : 'border-red-200 bg-red-50/40'}">
+                                            <div class="flex items-start justify-between gap-2 mb-2">
+                                                <p class="font-bold text-sm text-gray-900">${idx + 1}. ${q.q}</p>
+                                                <span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-red-200 text-red-900'}">
+                                                    ${isCorrect ? '✓ Benar' : '✗ Salah'}
+                                                </span>
+                                            </div>
+                                            <p class="text-xs text-gray-700 mb-1">
+                                                <strong>Jawabanmu:</strong> ${userAns !== undefined ? q.options[userAns] : 'Tidak dijawab'}
+                                            </p>
+                                            ${!isCorrect ? `<p class="text-xs text-emerald-800 mb-1"><strong>Kunci Jawaban:</strong> ${q.options[q.answer]}</p>` : ''}
+                                            <div class="mt-2 pt-2 border-t border-gray-200/70 text-xs text-gray-700 leading-relaxed">
+                                                <strong>💡 Pembahasan:</strong> ${q.explanation}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const idx = state.quizState.currentIndex;
+            const currentQ = questions[idx];
+            const progress = ((idx + 1) / questions.length) * 100;
+            const selected = state.quizState.selectedAnswers[idx];
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200 fade-in">
+                    <!-- Progress Bar -->
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-500 mb-2">
+                        <span>Soal ${idx + 1} dari ${questions.length}</span>
+                        <span>${Math.round(progress)}% Selesai</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden mb-6">
+                        <div class="h-full bg-emerald-700 rounded-full transition-all duration-300" style="width: ${progress}%"></div>
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-relaxed mb-5">
+                        ${currentQ.q}
+                    </h3>
+
+                    <!-- Pilihan Ganda -->
+                    <div class="space-y-3 mb-7">
+                        ${currentQ.options.map((opt, oIdx) => {
+                            const isPicked = selected === oIdx;
+                            return `
+                                <button onclick="pickAnswer(${idx}, ${oIdx})" class="w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 ${isPicked ? 'border-emerald-700 bg-emerald-50 text-emerald-950 font-semibold' : 'border-gray-200 hover:border-emerald-300 text-gray-700 bg-white'}">
+                                    <span class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-xs font-bold ${isPicked ? 'bg-emerald-800 text-white' : 'bg-gray-100 text-gray-600'}">
+                                        ${String.fromCharCode(65 + oIdx)}
+                                    </span>
+                                    <span class="text-sm">${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Navigasi Soal -->
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-gray-100">
+                        <button onclick="prevQuestion()" ${idx === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl font-bold text-sm transition ${idx === 0 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-cream-100 text-emerald-900 hover:bg-cream-200'}">
+                            ← Sebelumnya
+                        </button>
+                        ${idx === questions.length - 1 ? `
+                            <button onclick="finishQuiz()" class="px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition shadow-sm">
+                                Selesai & Lihat Skor ✓
+                            </button>
+                        ` : `
+                            <button onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm transition shadow-sm">
+                                Selanjutnya →
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function pickAnswer(qIdx, oIdx) {
+            state.quizState.selectedAnswers[qIdx] = oIdx;
+            renderTabContent();
+        }
+
+        function prevQuestion() {
+            if (state.quizState.currentIndex > 0) {
+                state.quizState.currentIndex--;
+                renderTabContent();
+            }
+        }
+
+        function nextQuestion() {
+            const total = DATA[state.semester].levels[state.level].quiz.length;
+            if (state.quizState.currentIndex < total - 1) {
+                state.quizState.currentIndex++;
+                renderTabContent();
+            }
+        }
+
+        function finishQuiz() {
+            state.quizState.finished = true;
+            renderTabContent();
+            showToast('Kuis selesai! Lihat skor & pembahasanmu.', '🎉');
+        }
+
+        function retryQuiz() {
+            resetQuiz();
+            renderTabContent();
+        }
+
+        function renderAll() {
+            updateHeaderName();
+            renderSelectors();
+            renderTabs();
+            renderTabContent();
+        }
+
+        // Inisialisasi
+        window.onload = function () {
+            loadState();
+            renderAll();
+        };
+    </script>
+</body>
+</html>
